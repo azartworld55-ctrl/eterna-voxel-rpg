@@ -1,4 +1,10 @@
--- Simple starter equipment. Custom icons and balance are planned for a later pass.
+-- Starter materials and equipment. Custom icons and balance are planned for a later pass.
+minetest.register_craftitem("eterna:wooden_rod", {
+    description = "Wooden Rod",
+    inventory_image = "unknown_item.png",
+    stack_max = 99,
+})
+
 minetest.register_tool("eterna:field_pick", {
     description = "Field Pick",
     inventory_image = "unknown_item.png",
@@ -25,8 +31,8 @@ minetest.register_craft({
     output = "eterna:field_pick",
     recipe = {
         {"eterna:glow_crystal", "eterna:glow_crystal", "eterna:glow_crystal"},
-        {"", "group:stick", ""},
-        {"", "group:stick", ""},
+        {"", "eterna:wooden_rod", ""},
+        {"", "eterna:wooden_rod", ""},
     },
 })
 minetest.register_craft({
@@ -34,6 +40,6 @@ minetest.register_craft({
     recipe = {
         {"eterna:glow_crystal"},
         {"eterna:glow_crystal"},
-        {"group:stick"},
+        {"eterna:wooden_rod"},
     },
 })
