@@ -53,6 +53,7 @@ minetest.register_on_joinplayer(function(player)
         local inv = player:get_inventory()
         inv:add_item("main", "eterna:field_pick")
         inv:add_item("main", "eterna:traveler_blade")
+        inv:add_item("main", "eterna:wooden_rod 4")
         minetest.chat_send_player(player:get_player_name(),
             "[ETERNA] Welcome, traveler. Your starter tools are in your inventory.")
     end
