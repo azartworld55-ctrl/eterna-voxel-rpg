@@ -13,7 +13,8 @@ This repository contains the first-stage game foundation:
 - A standalone Luanti game definition.
 - A modular core mod, split into nodes, items, player progression and world generation.
 - Three initial biome definitions: a temperate reach, ashen highlands and pale shores.
-- Starter tools and a first resource item.
+- A one-time starter kit with a pick, blade and wooden rods.
+- Craftable starter equipment and underground glow-crystal deposits.
 - A level/experience system: mining blocks grants experience.
 - A compact two-line HUD placed in the upper-left corner.
 - Mobile-conscious UI: the HUD stays away from the lower screen where Luanti touch controls normally sit. ETERNA does not replace the engine touch controls.
@@ -58,7 +59,7 @@ On devices with a keyboard, the default Luanti keyboard bindings also work. A Bl
 
 ## Current limitations
 
-This is the foundation, not the finished RPG. Initial textures are temporary engine placeholders. Biomes are registered, but the world still depends on Luanti's selected mapgen and biome distribution. There are no quests, NPCs, bosses, settlements or custom touch-menu screens yet; those belong to later stages.
+This is the foundation, not the finished RPG. Initial textures are temporary engine placeholders. Biomes are registered, but the world still depends on Luanti's selected mapgen and biome distribution. There are no quests, NPCs, bosses, settlements or custom touch-menu screens yet; those belong to later stages. The code has been added to the repository but still needs an in-game smoke test on Luanti/Android.
 
 ## Development
 
