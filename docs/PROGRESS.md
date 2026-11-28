@@ -26,6 +26,8 @@ This file records what actually changed and what still needs verification. Dates
 - [x] Added a changelog.
 - [x] Updated README to remove desktop as a target and describe actual current state.
 - [x] Updated game metadata to say Android-only.
+- [x] Created GitHub Issues #1–#4 to track the four roadmap stages.
+- [x] Added acceptance criteria to Stage 1 so it cannot be marked complete before Android touch-only play is verified.
 
 ### Not yet verified
 - [ ] Launches successfully on Android.
