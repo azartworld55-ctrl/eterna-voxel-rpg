@@ -1,0 +1,11 @@
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+.vscode/
+.idea/
+
+# Local test worlds and logs
+worlds/
+debug.txt
