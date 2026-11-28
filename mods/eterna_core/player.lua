@@ -48,9 +48,15 @@ minetest.register_on_joinplayer(function(player)
         meta:set_int("eterna_level", 1)
         meta:set_int("eterna_xp", 0)
         player:set_hp(20)
+
+        -- Give a small starter kit once, not every time the player reconnects.
+        local inv = player:get_inventory()
+        inv:add_item("main", "eterna:field_pick")
+        inv:add_item("main", "eterna:traveler_blade")
         minetest.chat_send_player(player:get_player_name(),
-            "[ETERNA] Welcome, traveler. Explore, gather and discover.")
+            "[ETERNA] Welcome, traveler. Your starter tools are in your inventory.")
     end
+
     hud_ids[player:get_player_name()] = {
         status = player:hud_add({
             hud_elem_type = "text",
@@ -90,6 +96,11 @@ end)
 
 minetest.register_on_dignode(function(pos, oldnode, digger)
     if digger and digger:is_player() then award_xp(digger, 2) end
+end)
+
+minetest.register_on_respawnplayer(function(player)
+    player:set_hp(20)
+    return false
 end)
 
 eterna = eterna or {}
