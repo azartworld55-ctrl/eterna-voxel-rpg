@@ -35,3 +35,15 @@ minetest.register_biome({
     y_min = -2, y_max = 8,
     heat_point = 70, humidity_point = 35,
 })
+
+-- Crystal deposits make the first resource useful without requiring another mod.
+minetest.register_ore({
+    ore_type = "scatter",
+    ore = "eterna:glow_crystal_ore",
+    wherein = "eterna:weathered_stone",
+    clust_scarcity = 18 * 18 * 18,
+    clust_num_ores = 3,
+    clust_size = 3,
+    y_min = -256,
+    y_max = -8,
+})
