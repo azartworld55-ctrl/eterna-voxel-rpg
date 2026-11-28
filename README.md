@@ -1,73 +1,72 @@
-# ETERNA — Worlds Beyond
+# ETERNA — Этерна: Миры за гранью
 
-**An expansive voxel RPG built with Luanti.**
+**Android-only voxel RPG built with Luanti.**
 
-> An endless world. Thousands of stories. Entire civilizations.
+> Бесконечный мир. Тысячи историй. Целые цивилизации.
 
-ETERNA is an original voxel role-playing game project. Its long-term direction includes exploration, handcrafted story regions, character progression, creatures and bosses, NPCs, settlements, factions and an evolving economy.
+ETERNA — самостоятельная voxel RPG. Долгосрочная цель проекта: исследование процедурного мира, уникальные сюжетные регионы, боевая система, глубокая RPG-прогрессия, существа и боссы, NPC, поселения, фракции и динамическая экономика.
 
-## First playable foundation
+**Целевая платформа — только Android.** Мы не разрабатываем отдельное управление, интерфейсы или сборки для ПК.
 
-This repository contains the first-stage game foundation:
+## Текущее состояние
 
-- A standalone Luanti game definition.
-- A modular core mod, split into nodes, items, player progression and world generation.
-- Three initial biome definitions: a temperate reach, ashen highlands and pale shores.
-- A one-time starter kit with a pick, blade and wooden rods.
-- Craftable starter equipment and underground glow-crystal deposits.
-- A level/experience system: mining blocks grants experience.
-- A compact two-line HUD placed in the upper-left corner.
-- Mobile-conscious UI: the HUD stays away from the lower screen where Luanti touch controls normally sit. ETERNA does not replace the engine touch controls.
+В репозитории уже есть ранняя техническая основа:
+- Luanti game metadata и модульный eterna_core.
+- Первые блоки и ресурсы.
+- Три регистрации биомов и генерация залежей светящихся кристаллов.
+- Стартовые кирка, клинок и деревянные стержни с рецептами.
+- Стартовый набор при первом входе.
+- Базовые уровни и опыт: добыча блоков даёт XP.
+- Компактный HUD с уровнем, здоровьем и опытом.
 
-## Run the game
+**Важно:** это ещё не готовая игровая демоверсия. Код пока не прошёл проверку запуском на Android. Текстуры и иконки временные. Полноценные сенсорные боевые кнопки, рывок, стамина, враги, мини-босс и стартовый данж ещё не реализованы.
 
-1. Install Luanti from https://www.luanti.org/downloads/
-2. Download this repository as a ZIP.
-3. Extract it so game.conf is directly inside the eterna game folder.
-4. Copy the eterna folder into Luanti's games directory.
-5. Launch Luanti, select ETERNA, create a world and start playing.
+## Android-first управление
 
-The exact games directory depends on the device and installation. On Android, use Luanti's content and file-management options where available.
+Цель — удобное управление двумя большими пальцами:
+- Левая сторона: движение.
+- Правая сторона: обзор свайпом и доступные кнопки действий.
+- Три активных слота способностей на HUD.
+- Отдельное удобное действие уклонения/рывка.
+- Быстрое переключение оружия.
+- Крупные сенсорные элементы, короткие подписи и неглубокая навигация.
+- Инвентарь, экипировка, карта и задания должны быть удобны на небольшом экране.
 
-## Controls
+Пока проект использует базовые возможности управления Luanti. Перечисленные будущие элементы ещё не существуют: они будут добавляться и проверяться на реальном Android-устройстве. HUD должен оставаться вне зон экранного джойстика и кнопок действий.
 
-ETERNA uses Luanti's native controls for reliable touch support:
+## Дорожная карта
 
-- Move: on-screen joystick.
-- Look: drag on the view area.
-- Jump: on-screen jump button.
-- Mine / attack: on-screen punch control.
-- Place / use: on-screen place control.
-- Inventory and crafting: open the inventory button.
+Подробный актуальный список задач и критерии завершения находятся в docs/ROADMAP.md. История изменений и тестов — в docs/PROGRESS.md. Краткая история изменений — в CHANGELOG.md.
 
-On devices with a keyboard, the default Luanti keyboard bindings also work. A Bluetooth keyboard or controller may be supported depending on the device and Luanti version.
+1. **Боевое ядро:** Android smoke test, сенсорное управление, стамина/рывок, два типа обычных врагов, мини-босс и первый данж.
+2. **Исследование и прогрессия:** биомы, руины, экипировка, руны, алхимия и Созвездия.
+3. **Поселения и NPC:** сердце поселения, четыре базовых здания, жители, первая фракция и задания.
+4. **Империи и сюжет:** регионы, боссы, караваны, экономика, дипломатия и вертикальные ярусы мира.
 
-**Mobile design rule:** important HUD elements must not cover the lower-left movement joystick or lower-right action buttons. Future menus will use large touch targets, short labels and minimal nested screens.
+## Запуск и проверка
 
-## Project structure
+1. Установи Luanti из официального источника: https://www.luanti.org/downloads/
+2. Скачай репозиторий как ZIP.
+3. Установи игру в каталог games Luanti так, чтобы game.conf лежал в корне папки игры.
+4. Создай новый мир и проверь запуск.
+
+Путь установки и файловые разрешения зависят от Android-устройства и способа установки Luanti. Сначала нужно провести реальную проверку на устройстве и дополнить эту инструкцию проверенными шагами.
+
+## Технологии
+- Engine: Luanti
+- Language: Lua
+- Target: Android only
+- Design priority: touchscreen usability and mobile performance
+
+## Структура
 
     eterna/
     ├── game.conf
-    └── mods/
-        └── eterna_core/
-            ├── mod.conf
-            ├── init.lua
-            ├── nodes.lua
-            ├── items.lua
-            ├── player.lua
-            └── worldgen.lua
+    ├── mods/eterna_core/
+    ├── docs/ROADMAP.md
+    ├── docs/PROGRESS.md
+    └── CHANGELOG.md
 
-## Current limitations
+## Лицензия
 
-This is the foundation, not the finished RPG. Initial textures are temporary engine placeholders. Biomes are registered, but the world still depends on Luanti's selected mapgen and biome distribution. There are no quests, NPCs, bosses, settlements or custom touch-menu screens yet; those belong to later stages. The code has been added to the repository but still needs an in-game smoke test on Luanti/Android.
-
-## Development
-
-- Engine: Luanti
-- Language: Lua
-- Target platforms: Android and desktop
-- Design priority: mobile usability and performance
-
-## License
-
-See LICENSE.
+MIT. См. LICENSE.
